@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Gửi Lời Chúc 20/11</title>
+
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+
+	<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+
+	<script src="js/main.js" defer></script>
+
+	<style>
+	:root { --accent: #F7C873; }
+
+	.card::after { opacity: 0.06 !important; }
+
+	.card .corner{
+		left: -10px;
+		top: -16px;
+		transform: rotate(-6deg);
+		padding:6px 10px;
+		background: linear-gradient(135deg, #ffd59a, #ffc27a);
+		color: #fff;
+		font-weight:700;
+		font-size:0.78rem;
+		z-index:5;
+		box-shadow: 0 6px 12px rgba(0,0,0,0.10);
+	}
+
+	.card .sticker{
+		right: 12px !important;
+		padding: 6px 8px !important;
+		background: var(--accent);
+		color: #3b2f2f;
+		font-weight:700;
+		border-radius:8px;
+		z-index:4;
+		box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+	}
+
+	.card .seal{
+		top: 12px !important;
+		right: 12px !important;
+		width: 52px; height: 52px;
+		border-radius: 50%;
+		display:flex; align-items:center; justify-content:center;
+		background: linear-gradient(135deg,#fff7e6,#fff4d9);
+		color: var(--accent);
+		font-weight:700;
+		z-index:6;
+		box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+		border: 2px solid rgba(255,255,255,0.85);
+	}
+
+	.card .seal .s-text { font-size:0.62rem; line-height:1; text-align:center; color:var(--accent) }
+
+	.card .emoji{ font-size:22px !important; left:12px !important; bottom:12px !important; z-index:4 }
+
+	.card .meta strong.sender { font-weight:800; font-size:1rem; color:#111; display:inline-block; margin-bottom:8px; }
+	.card .meta em.teacher { font-style:normal; font-weight:600; color:#666; }
+	.card .meta .ts { font-size:0.78rem; color:#777; margin-left:8px; }
+
+	.card .message{ color:#333; margin:12px 0 16px; font-weight:400; line-height:1.45 }
+
+	.card .meta + .message{ margin-top:12px; }
+	.card .message + .actions{ margin-top:14px; }
+
+	.card .actions{
+		display:flex;
+		gap:16px;
+		justify-content:flex-end;
+		align-items:center;
+		padding-top:10px;
+		margin-top:12px;
+		border-top:1px solid rgba(0,0,0,0.04);
+		z-index:4;
+	}
+
+	.card .actions button[data-action="delete"]{
+		background: transparent;
+		border: 0;
+		color: #b24040;
+		font-weight:600;
+		padding:6px 8px;
+		box-shadow:none;
+	}
+
+	.card .actions button[data-action="download"],
+	.card .actions button[data-action="share"]{
+		min-width: 88px;
+		padding:8px 12px;
+		border-radius:10px;
+		background:#fff;
+		border:1px solid rgba(0,0,0,0.07);
+		font-weight:700;
+		box-shadow:0 6px 16px rgba(0,0,0,0.03);
+	}
+
+	.card .sticker, .card .seal, .card .corner { pointer-events:none }
+
+	.card { padding:16px 18px 18px 18px; }
+
+	@media (max-width:520px){
+		.card .actions{ flex-direction:column; align-items:stretch }
+		.card .actions button[data-action="download"],
+		.card .actions button[data-action="share"]{ width:100% }
+	}
+	</style>
+</head>
+<body class="theme-tribute">
+	<header class="site-header">
+		<h1 class="title">Chúc mừng Ngày Nhà Giáo Việt Nam — 20/11</h1>
+		<p class="subtitle">Gửi lời tri ân của lớp chúng em tới thầy cô — ghi lại kỷ niệm, gửi yêu thương.</p>
+	</header>
+
+	<main class="container">
+		<section class="panel form-panel">
+			<form id="wishForm">
+				<div class="row">
+					<input name="name" id="name" placeholder="Tên (vd: Nguyễn A)" required />
+					<input name="class" id="class" placeholder="Lớp (vd: 12A1)" required />
+				</div>
+				<div class="row">
+					<input id="teacher" name="teacher" list="teachersList" placeholder="Chọn hoặc nhập tên thầy/cô..." required />
+					<datalist id="teachersList"></datalist>
+					<input type="file" id="image" accept="image/*" />
+				</div>
+				<textarea id="message" name="message" rows="4" placeholder="Lời chúc..." required></textarea>
+				<div class="row actions">
+					<button type="submit" class="btn primary">Gửi lời chúc</button>
+					<button type="button" id="downloadJson" class="btn">Tải lời chúc (JSON)</button>
+					<button type="button" id="exportAllPng" class="btn">Tải thiệp (PNG)</button>
+					<button type="button" id="exportAllPdf" class="btn">Tải thiệp (PDF)</button>
+				</div>
+			</form>
+
+			<div class="controls">
+				<input id="filterTeacher" list="teachersFilterList" placeholder="Lọc theo thầy/cô (để trống = tất cả)" />
+				<datalist id="teachersFilterList"></datalist>
+				<select id="sortBy">
+					<option value="new">Mới nhất</option>
+					<option value="old">Cũ nhất</option>
+				</select>
+				<select id="themeSwitch">
+					<option value="light">Nhẹ nhàng</option>
+					<option value="tribute">Lễ tri ân</option>
+					<option value="brown">Vàng nâu</option>
+				</select>
+				<button id="shareLink" class="btn">Tạo link chia sẻ</button>
+				<button id="adminBtn" class="btn">Quản trị</button>
+				<div id="qrContainer" class="qr"></div>
+			</div>
+		</section>
+
+		<section class="panel cards-panel" id="cardsContainer" aria-live="polite">
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>Phiên bản dành cho nội bộ — dữ liệu lưu nội bộ trên trình duyệt.</p>
+	</footer>
+</body>
+</html>

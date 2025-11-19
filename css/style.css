@@ -1,0 +1,220 @@
+:root{
+	--bg:#fff; --card:#fff; --text:#111; --accent:#c68a00;
+	--muted:#666;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial; margin:0; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased}
+.site-header{padding:24px 16px; text-align:center}
+.title{font-family:'Playfair Display',serif; margin:0; font-size:1.8rem; color:var(--accent)}
+.subtitle{margin:8px 0 0; color:var(--muted)}
+.container{max-width:1000px; margin:18px auto; padding:0 16px}
+.panel{background:rgba(255,255,255,0.6); padding:14px; border-radius:10px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.form-panel .row{display:flex; gap:8px; margin-bottom:8px}
+.form-panel input, .form-panel select, .form-panel textarea{flex:1; padding:10px; border-radius:8px; border:1px solid #ddd; font-size:0.95rem}
+.actions{align-items:center}
+.btn{padding:8px 12px; border-radius:8px; border:1px solid #bbb; background:#f8f8f8; cursor:pointer; margin-right:6px}
+.btn.primary{background:var(--accent); color:#fff; border-color:transparent}
+
+.controls{display:flex; gap:8px; align-items:center; margin-top:8px; flex-wrap:wrap}
+.qr{width:90px; height:90px}
+
+.cards-panel{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px}
+.card{background:var(--card); border-radius:12px; padding:12px; box-shadow:0 4px 14px rgba(0,0,0,0.06); position:relative; overflow:hidden; transform-origin:center; transition:transform 300ms ease, opacity 300ms}
+.card.new{animation:pop .5s ease}
+@keyframes pop { from{transform:translateY(12px) scale(.98); opacity:0} to{transform:none; opacity:1} }
+.card .meta{display:flex; justify-content:space-between; gap:8px; font-size:0.85rem; color:var(--muted); margin-bottom:8px}
+.card .message{white-space:pre-wrap; margin-bottom:8px}
+.card img.thumb{max-width:100%; border-radius:8px; display:block; margin-top:8px}
+
+.card .actions{
+	display:flex;
+	gap:10px;
+	justify-content:flex-end; /* align buttons to right on larger screens */
+	align-items:center;
+	padding-top:10px;
+	margin-top:12px;
+	border-top:1px solid rgba(0,0,0,0.03);
+	position:relative;
+	z-index:4; /* keep above decorative elements */
+}
+
+.card .actions .btn{
+	min-width:86px;
+	padding:8px 12px;
+	border-radius:10px;
+	background:#fff;
+	border:1px solid rgba(0,0,0,0.07);
+	box-shadow:0 6px 16px rgba(0,0,0,0.03);
+	font-weight:600;
+	transition:transform 150ms ease, box-shadow 150ms;
+}
+
+.card .actions .btn.small{
+	min-width:70px;
+	padding:6px 10px;
+	font-size:0.92rem;
+}
+
+.card .actions .btn.primary{ background:var(--accent); color:#fff; border-color:transparent; }
+
+.card .actions .btn[data-action="delete"]{
+	background:transparent;
+	color:#b24040;
+	border:1px solid rgba(178,64,64,0.08);
+	box-shadow:none;
+}
+
+.card .actions .btn:hover{ transform:translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,0.06) }
+
+.card .sticker, .card .seal, .card .emoji, .card .corner{ z-index:2 }
+
+@media (max-width:520px){
+	.card .actions{
+		flex-direction:column;
+		align-items:stretch;
+		gap:8px;
+		padding-top:12px;
+	}
+	.card .actions .btn{ width:100%; min-width:0; text-align:center }
+}
+
+.form-panel .actions{
+	display:flex;
+	gap:8px;
+	align-items:center;
+	flex-wrap:wrap;
+	margin-top:6px;
+}
+.form-panel .actions .btn{ min-width:120px; padding:10px 14px; }
+
+@media (max-width:600px){
+	.form-panel .actions .btn{ min-width:unset; padding:10px 12px; font-size:0.95rem }
+}
+
+/* Themes */
+body.theme-light{ --bg:#f7fafc; --card:#fff; --text:#1b1b1b; --accent:#0b7dd1; --muted:#606770}
+body.theme-tribute{ --bg:#fffaf0; --card:#fff; --text:#2b2b2b; --accent:#b36b00; --muted:#6b5a4a}
+body.theme-brown{ --bg:#fbf6ef; --card:#fff7f0; --text:#3b2f2f; --accent:#8b5a2b; --muted:#735c4a }
+
+/* Card variants: nhiều phong cách khác nhau */
+.card.variant-1{ /* nhẹ nhàng / floral */
+	background: linear-gradient(180deg, #fffaf6 0%, #fff1e0 100%);
+	border: 1px solid rgba(179,107,0,0.12);
+	box-shadow: 0 8px 20px rgba(179,107,0,0.08);
+	transform: rotate(-1deg);
+}
+.card.variant-2{ /* ribbon accent */
+	background: linear-gradient(180deg,#ffffff,#f6fbff);
+	border-left:6px solid #0b7dd1;
+	box-shadow: 0 10px 22px rgba(11,125,209,0.06);
+	transform: rotate(.6deg);
+}
+.card.variant-3{ /* vintage / brown */
+	background: linear-gradient(180deg,#fff7f0,#fbf0e0);
+	border:1px dashed rgba(139,90,43,0.15);
+	box-shadow: 0 6px 18px rgba(139,90,43,0.06);
+	transform: rotate(-0.8deg);
+}
+.card.variant-4{ /* minimal color block */
+	background: linear-gradient(180deg,#fff,#fff9f0);
+	border-radius:14px;
+	border: 1px solid rgba(0,0,0,0.04);
+	box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+	transform: rotate(0.4deg);
+}
+.card.variant-5{ /* postcard / stamp */
+	background: linear-gradient(180deg,#fffdf8,#fff6f0);
+	border: 2px solid rgba(0,0,0,0.035);
+	box-shadow: inset 0 20px 40px rgba(0,0,0,0.02), 0 12px 28px rgba(0,0,0,0.06);
+	transform: rotate(-1.4deg);
+}
+.card.variant-6{ /* modern colorful */
+	background: linear-gradient(135deg,#fff6f9 0%, #f0f8ff 100%);
+	border-radius:12px;
+	border:1px solid rgba(11,125,209,0.06);
+	box-shadow: 0 14px 30px rgba(11,125,209,0.06);
+	transform: rotate(.9deg);
+}
+
+/* common styling for decorative sticker/ribbon */
+.card .sticker{
+	position:absolute;
+	top:10px; right:10px;
+	background:rgba(255,255,255,0.9);
+	padding:6px 8px;
+	font-size:0.75rem;
+	border-radius:8px;
+	box-shadow:0 4px 10px rgba(0,0,0,0.08);
+	color:var(--accent);
+	font-weight:600;
+}
+
+/* Decorative additions for cards */
+.card { position: relative; overflow: visible; }
+
+/* paper texture overlay */
+.card::after{
+	content: "";
+	pointer-events: none;
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(rgba(0,0,0,0.01) 1px, transparent 1px);
+	background-size: 20px 20px;
+	opacity: .18;
+	border-radius: inherit;
+	mix-blend-mode: multiply;
+}
+
+/* corner ribbon / tag */
+.card .corner{
+	position:absolute; left:-18px; top:12px;
+	background:linear-gradient(135deg, rgba(255,200,0,0.95), rgba(255,160,0,0.95));
+	color:#fff; padding:6px 12px; transform:rotate(-18deg);
+	font-weight:700; font-size:0.78rem; box-shadow:0 6px 14px rgba(0,0,0,0.12);
+	border-radius:4px;
+}
+
+/* circular seal / stamp */
+.card .seal{
+	position:absolute; right:12px; bottom:12px;
+	width:56px; height:56px; border-radius:50%;
+	background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.95), rgba(255,255,255,0.6));
+	border:3px solid rgba(255,255,255,0.8);
+	box-shadow:0 6px 18px rgba(0,0,0,0.12);
+	display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent);
+	font-size:0.8rem;
+}
+
+/* small emoji sticker */
+.card .emoji{
+	position:absolute; left:12px; bottom:12px; font-size:1.2rem; transform:rotate(-6deg);
+}
+
+/* shimmer highlight for select variants */
+.card .shimmer{
+	pointer-events:none;
+	position:absolute; inset:0; border-radius:inherit;
+	background:linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 100%);
+	opacity:0.0; transition:opacity 320ms;
+}
+.card:hover .shimmer{ opacity:0.9; mix-blend-mode: screen }
+
+/* subtle stamp text inside seal */
+.card .seal .s-text { font-size:0.62rem; line-height:1; text-align:center; color:var(--accent) }
+
+/* variant-specific decoration tweaks */
+.card.variant-1 .corner{ background:linear-gradient(135deg,#ffd59a,#ffc27a) }
+.card.variant-2 .seal{ background:linear-gradient(135deg,#fff,#e8f7ff); color:#0b7dd1 }
+.card.variant-3 .emoji{ font-size:1.1rem }
+.card.variant-4 .card::after{ opacity:0.08 }
+.card.variant-5 .corner{ background:linear-gradient(135deg,#f2d7b4,#e6b87a) }
+.card.variant-6 .seal{ background:linear-gradient(135deg,#fff7f7,#f0f7ff) }
+
+/* slight variation for message typography per variant (subtle) */
+.card.variant-1 .message{ font-family: "Playfair Display", serif; font-size:1rem; color:#4a3522 }
+.card.variant-2 .message{ font-family:Inter,system-ui; color:#0c3a5a }
+.card.variant-3 .message{ font-family:Georgia, serif; color:#4b3828 }
+.card.variant-4 .message{ color:#222 }
+.card.variant-5 .message{ color:#3b2f2f }
+.card.variant-6 .message{ color:#13406a }
+
